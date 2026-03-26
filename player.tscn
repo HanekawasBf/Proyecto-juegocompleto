@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://coqmnqa0p8ge4"]
+
+[ext_resource type="Texture2D" uid="uid://cdcoowv126t10" path="res://assets/sprites/ship.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://v0m84a87bd6h" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 25.079872
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+position = Vector2(63, 68)
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(1.0553278, 1.0239363)
+polygon = PackedVector2Array(15, -1, 34, -1, -27, 47, -25, -47, 31, -1)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(-11, 1)
+shape = SubResource("CircleShape2D_onrkg")
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]

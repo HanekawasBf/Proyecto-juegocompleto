@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvvfx60shkjp8"]
+
+[ext_resource type="Texture2D" uid="uid://dqptvu578lwgv" path="res://assets/sprites/rock-small.png" id="1_7gdq6"]
+[ext_resource type="Script" uid="uid://6vnai3wul8dl" path="res://big_asteroide.gd" id="1_kk11l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7gdq6"]
+radius = 34.36568
+
+[node name="SmallAsteroide" type="Area2D" groups=["asteroids"]]
+script = ExtResource("1_kk11l")
+min_speed = 150.0
+max_speed = 500.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7gdq6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7gdq6")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

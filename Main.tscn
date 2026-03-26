@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3 uid="uid://bb6lm27q08ar5"]
+
+[ext_resource type="Texture2D" uid="uid://c32l04e61t7ff" path="res://assets/sprites/background.png" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://mhf0lxbn0mmr" path="res://big_asteroide.tscn" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://bvvfx60shkjp8" path="res://small_asteroide.tscn" id="3_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://c0kjeoa1s77k6" path="res://medium_asteroide.tscn" id="4_fos0i"]
+[ext_resource type="PackedScene" uid="uid://coqmnqa0p8ge4" path="res://player.tscn" id="5_fos0i"]
+[ext_resource type="Script" uid="uid://bk72fvceyvhk2" path="res://asteroid_spawner.gd" id="6_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://b474luv4rrl7o" path="res://laser.tscn" id="6_lgr22"]
+[ext_resource type="PackedScene" uid="uid://clkswcquoi4fe" path="res://hud.tscn" id="8_trn2v"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(834, 331)
+texture = ExtResource("1_uu6xs")
+
+[node name="BigAsteroide" parent="." instance=ExtResource("2_r0du0")]
+position = Vector2(1532.5, 341.5)
+
+[node name="SmallAsteroide" parent="." instance=ExtResource("3_cm0pq")]
+position = Vector2(1281, 564)
+
+[node name="MediumAsteroide" parent="." instance=ExtResource("4_fos0i")]
+position = Vector2(1251, 78)
+
+[node name="Player" parent="." instance=ExtResource("5_fos0i")]
+position = Vector2(67.5, 185.5)
+laser_escena = ExtResource("6_lgr22")
+
+[node name="AsteroidSpawner" type="Marker2D" parent="."]
+position = Vector2(1249, 343)
+script = ExtResource("6_3dxm6")
+asteroids = Array[PackedScene]([ExtResource("2_r0du0"), ExtResource("4_fos0i"), ExtResource("3_cm0pq")])
+
+[node name="Timer" type="Timer" parent="AsteroidSpawner"]
+wait_time = 0.3
+autostart = true
+
+[node name="HUD" parent="." groups=["hud"] instance=ExtResource("8_trn2v")]
+
+[connection signal="timeout" from="AsteroidSpawner/Timer" to="AsteroidSpawner" method="_on_timer_timeout"]
